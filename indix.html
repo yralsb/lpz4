@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>🏢 Строим небоскрёб знаний</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .building {
+            background: linear-gradient(90deg, #4a4a4a, #8a8a8a);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .floor {
+            border-bottom: 2px solid #ffd700;
+            padding: 8px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .floor-number {
+            background: #ffd700;
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+        .report {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        .success { color: green; font-weight: bold; }
+        .warning { color: orange; }
+        .info { background: #e3f2fd; padding: 10px; border-radius: 8px; margin: 5px 0; }
+        button {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color: white; text-align: center;">🏗️ Строим небоскрёб знаний 🏗️</h1>
+        
+        <div id="buildingContainer"></div>
+        
+        <div class="report" id="reportContainer">
+            <h2>📊 Отчёт о строительстве</h2>
+            <pre id="buildingDescription">Загрузка...</pre>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ЭТАП 1: ОБЪЯВЛЯЕМ ПЕРЕМЕННЫЕ
+        // ============================================
+        
+        // Исходные переменные
+        let buildingName = "Небоскрёб Знаний";
+        let floors = 0;
+        const constructionYear = 2024;
+        
+        // Задание 1.1: Свои переменные
+        buildingName = "Башня Тестировщика"; // Меняем название
+        
+        let buildingHeight = 350; // Высота в метрах
+        let wallMaterial = "Умное стекло"; // Материал стен
+        let hasParking = true; // Есть подземная парковка
+        
+        console.log("===== ЭТАП 1: НАШ НЕБОСКРЁБ =====");
+        console.log("Название:", buildingName);
+        console.log("Высота:", buildingHeight, "м");
+        console.log("Материал стен:", wallMaterial);
+        console.log("Парковка:", hasParking ? "✅ Есть" : "❌ Нет");
+        
+        // ============================================
+        // ЭТАП 2: ТИПЫ ДАННЫХ
+        // ============================================
+        
+        console.log("\n===== ЭТАП 2: ТИПЫ ДАННЫХ =====");
+        
+        // Задание 2.1: Определяем типы
+        console.log("Тип buildingName:", typeof buildingName); // string
+        console.log("Тип floors:", typeof floors); // number
+        console.log("Тип buildingHeight:", typeof buildingHeight); // number
+        console.log("Тип wallMaterial:", typeof wallMaterial); // string
+        console.log("Тип hasParking:", typeof hasParking); // boolean
+        console.log("Тип constructionYear:", typeof constructionYear); // number
+        
+        // Задание 2.2: Объект с материалами
+        const buildingMaterials = {
+            brick: 1500, // тысяч штук
+            concrete: 2500, // кубометры
+            glass: 800, // кв. метры
+            hasLighting: true // декоративная подсветка
+        };
+        
+        console.log("Материалы:", buildingMaterials);
+        console.log("Тип buildingMaterials:", typeof buildingMaterials); // object
+        
+        // ============================================
+        // ЭТАП 3: РАБОТА С ПОЛЬЗОВАТЕЛЕМ
+        // ============================================
+        
+        console.log("\n===== ЭТАП 3: ОПРОС ПОЛЬЗОВАТЕЛЯ =====");
+        
+        // Задание 3.1: Используем prompt
+        // Раскомментируйте для интерактива:
+        /*
+        let userFloors = prompt("Сколько этажей будет в вашем небоскрёбе?", "10");
+        floors = Number(userFloors); // Преобразуем строку в число
+        
+        let userChoice = confirm("Кольцо стачей будет в вашем небоскрёбе?");
+        console.log("Кольцо стачей:", userChoice ? "✅ Будет!" : "❌ Не будет");
+        */
+        
+        // Задание 3.2: Спрашиваем информацию
+        /*
+        let complexName = prompt("Название жилого комплекса:", "Башня");
+        let apartmentsPerFloor = prompt("Количество квартир на этаже:", "4");
+        let finishYear = prompt("Год окончания строительства:", "2026");
+        let hasFitness = confirm("Будет ли фитнес-центр? (OK - да, Отмена - нет)");
+        
+        console.log("Комплекс:", complexName);
+        console.log("Квартир на этаже:", apartmentsPerFloor);
+        console.log("Год сдачи:", finishYear);
+        console.log("Фитнес-центр:", hasFitness ? "✅ Да" : "❌ Нет");
+        */
+        
+        // Для демо без prompt используем тестовые данные
+        let demoComplex = "Башня Тестировщика";
+        let demoApartments = 6;
+        let demoFinishYear = 2026;
+        let demoFitness = true;
+        
+        // ============================================
+        // ЭТАП 4: ШАБЛОННЫЕ СТРОКИ
+        // ============================================
+        
+        console.log("\n===== ЭТАП 4: ШАБЛОННЫЕ СТРОКИ =====");
+        
+        // Задание 4.1: Красивое описание
+        const buildingDescription = `
+        ╔══════════════════════════════════════╗
+        ║     ОТЧЁТ О СТРОИТЕЛЬСТВЕ            ║
+        ╠══════════════════════════════════════╣
+        ║ Название: ${buildingName}
+        ║ Этажей: ${floors || 12}
+        ║ Высота: ${buildingHeight} метров
+        ║ Материал стен: ${wallMaterial}
+        ║ Год постройки: ${constructionYear}
+        ║ Парковка: ${hasParking ? '✅ есть' : '❌ нет'}
+        ║ Подсветка: ${buildingMaterials.hasLighting ? '💡 есть' : '⚡ нет'}
+        ║ Жилой комплекс: ${demoComplex}
+        ║ Квартир на этаже: ${demoApartments}
+        ║ Год сдачи: ${demoFinishYear}
+        ║ Фитнес-центр: ${demoFitness ? '🏋️ есть' : '🏊 нет'}
+        ╚══════════════════════════════════════╝
+        `;
+        
+        console.log(buildingDescription);
+        
+        // ============================================
+        // ЭТАП 5: МАГИЧЕСКИЕ ПРЕОБРАЗОВАНИЯ
+        // ============================================
+        
+        console.log("\n===== ЭТАП 5: ПРЕОБРАЗОВАНИЯ ТИПОВ =====");
+        
+        // Задание 5.1: Игра с типами
+        console.log("1️⃣ Строка + Число:");
+        console.log("В здании " + buildingHeight + " метров"); // конкатенация
+        
+        // Превращаем число в строку (разные способы)
+        let heightString1 = String(buildingHeight);
+        let heightString2 = buildingHeight + '';
+        let heightString3 = buildingHeight.toString();
+        
+        console.log("2️⃣ Число в строку:", heightString1, typeof heightString1);
+        
+        // Превращаем строку в число
+        let year = "2024";
+        let yearNumber1 = Number(year);
+        let yearNumber2 = +year; // Унарный плюс!
+        let yearNumber3 = parseInt(year);
+        
+        console.log("3️⃣ Строка в число:", yearNumber1, typeof yearNumber1);
+        
+        // Задание 5.2: Почему разные результаты?
+        console.log("\n4️⃣ Странные преобразования:");
+        console.log('"5" + 3 =', "5" + 3); // "53" (конкатенация строк)
+        console.log('"5" - 3 =', "5" - 3); // 2 (математическое вычитание)
+        console.log('"5" * "3" =', "5" * "3"); // 15 (умножение)
+        console.log('"пять" + 2 =', "пять" + 2); // "пять2" (конкатенация)
+        
+        // Объяснение
+        console.log("\n5️⃣ Объяснение:");
+        console.log("- Оператор '+' со строкой делает конкатенацию");
+        console.log("- Операторы '-', '*', '/' преобразуют строки в числа");
+        console.log("- Если строка не число - получаем NaN (Not a Number)");
+        
+        // ============================================
+        // ЭТАП 6: ИНТЕРАКТИВНАЯ ВИЗУАЛИЗАЦИЯ
+        // ============================================
+        
+        // Задание 6.1: Функция визуализации
+        function buildVisualization() {
+            const container = document.getElementById('buildingContainer');
+            const reportContainer = document.getElementById('buildingDescription');
+            
+            // Используем 12 этажей для демо
+            const totalFloors = 12;
+            
+            // Создаём HTML для здания
+            let buildingHTML = `
+                <div class="building">
+                    <h2 style="text-align: center; color: #ffd700;">🏢 ${buildingName}</h2>
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <span class="floor-number">Высота: ${buildingHeight} м</span>
+                        <span class="floor-number">Материал: ${wallMaterial}</span>
+                        <span class="floor-number">Парковка: ${hasParking ? '✅' : '❌'}</span>
+                    </div>
+            `;
+            
+            // Создаём этажи
+            for (let i = totalFloors; i >= 1; i--) {
+                let floorEmoji = i % 2 === 0 ? '🟢' : '🟡';
+                let floorType = i % 2 === 0 ? 'окна' : 'двери';
+                
+                buildingHTML += `
+                    <div class="floor">
+                        <span class="floor-number">${i}</span>
+                        <span style="font-size: 1.2em;">${floorEmoji}</span>
+                        <span>Этаж ${i} (${floorType})</span>
+                        <span style="margin-left: auto;">🏠 ${demoApartments} кв.</span>
+                    </div>
+                `;
+            }
+            
+            // Добавляем крышу и фундамент
+            buildingHTML += `
+                    <div style="text-align: center; margin-top: 15px; color: #ffd700;">
+                        ⚡ Подсветка: ${buildingMaterials.hasLighting ? '💡 Включена' : '⚡ Выключена'}
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = buildingHTML;
+            
+            // Обновляем отчёт
+            if (reportContainer) {
+                reportContainer.textContent = buildingDescription;
+            }
+            
+            console.log("%c✅ Визуализация построена!", "color: green; font-size: 14px; font-weight: bold;");
+        }
+        
+        // Запускаем визуализацию
+        buildVisualization();
+        
+        // Добавляем интерактивную кнопку
+        setTimeout(() => {
+            const container = document.getElementById('buildingContainer');
+            const button = document.createElement('button');
+            button.textContent = '🔄 Обновить визуализацию';
+            button.onclick = () => {
+                buildVisualization();
+                console.log("%c🔄 Визуализация обновлена!", "color: purple;");
+            };
+            container.appendChild(button);
+        }, 100);
+        
+        // Финальное сообщение в консоль
+        console.log("\n%c🎉 ПРОЕКТ ЗАВЕРШЁН! Небоскрёб построен! 🎉", "color: gold; font-size: 18px; font-weight: bold;");
+        
+    </script>
+</body>
+</html>
